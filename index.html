@@ -203,7 +203,12 @@
     if(el('locationSelect').value){el('foundLocation').value=el('locationSelect').value;el('newEquipLocation').value=el('locationSelect').value;}
   }
   function updateSummary(s){
-    var total=Number(s.totalInicial)||0,conf=Number(s.conferidosInicial)||0,pend=Number(s.pendentesInicial)||0,pct=Number(s.porcentagemInicial)||0;
+    s=s||{};
+    var total=Number(s.totalConsolidado!==undefined?s.totalConsolidado:s.totalInicial)||0;
+    var conf=Number(s.conferidosConsolidado!==undefined?s.conferidosConsolidado:s.conferidosInicial)||0;
+    var pend=Number(s.pendentesConsolidado!==undefined?s.pendentesConsolidado:s.pendentesInicial);
+    if(!isFinite(pend))pend=Math.max(0,total-conf);
+    var pct=Number(s.porcentagemConsolidada!==undefined?s.porcentagemConsolidada:s.porcentagemInicial)||0;
     el('confirmedValue').textContent=conf+' / '+total;el('pendingValue').textContent=pend;el('progressPct').textContent=pct.toLocaleString('pt-BR')+'%';el('progressBar').style.width=Math.max(0,Math.min(100,pct))+'%';el('newCount').textContent='Novos: '+(Number(s.novosEquipamentos)||0);
   }
   function atualizarLocalResumo(){var v=el('locationSelect').value;localStorage.setItem('SPX_MOBILE_LOCATION',v);el('foundLocation').value=v;el('newEquipLocation').value=v;}
@@ -344,14 +349,40 @@
   function lerManual(){if(!cycleActive){toast('Inicie um ciclo de inventário no painel Apps Script.');return;}var value=el('manualCode').value.trim();if(!value)return;el('manualCode').value='';onDecoded(value);}
   window.lerManual=lerManual;
   el('manualCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lerManual();}});
-  async function atualizarResumo(){try{var ctx=await request('CONTEXTO',{});if(ctx&&ctx.ok)contextLoaded(ctx);else toast((ctx&&ctx.mensagem)||'Resumo indisponível.');}catch(e){toast(e.message);}}
+  async function atualizarResumo(silencioso){
+    if(!bridgeReady||confirmInProgress||currentAsset)return;
+    try{
+      var res=await request('RESUMO',{});
+      if(!res||!res.ok)throw new Error((res&&res.mensagem)||'Resumo indisponível.');
+      cycleActive=Boolean(res.ativo);
+      var cicloId=(res.cicloInfo&&res.cicloInfo.id)||res.ciclo||'';
+      el('cycleChip').textContent=cicloId?(cicloId+(cycleActive?'':' • ENCERRADO')):'SEM CICLO';
+      updateSummary(res);
+      if(!cycleActive){
+        setCamStatus('Inventário encerrado','err');
+        el('startCameraBtn').disabled=true;
+        el('startCameraBtn').textContent='Inicie o ciclo no painel';
+        el('manualCode').disabled=true;
+      }else{
+        el('startCameraBtn').disabled=false;
+        el('startCameraBtn').textContent=cameraRunning?'Câmera ativa':'Ativar câmera traseira';
+        el('manualCode').disabled=false;
+        if(!silencioso) setCamStatus(cameraRunning?'Câmera ligada':'Câmera pronta',cameraRunning?'ok':'');
+      }
+    }catch(e){if(!silencioso)toast(e.message);}
+  }
   window.atualizarResumo=atualizarResumo;
+
+  // Atualiza o progresso no mobile mesmo quando o responsável confirma o email em outro aparelho.
+  var resumoTimer=setInterval(function(){
+    if(document.visibilityState==='visible'&&bridgeReady&&!confirmInProgress&&!currentAsset)atualizarResumo(true);
+  },10000);
   function mostrarResumo(){toast('Conferidos: '+el('confirmedValue').textContent+' • Pendentes: '+el('pendingValue').textContent+' • '+el('progressPct').textContent);}
   window.mostrarResumo=mostrarResumo;
   function irScanner(){document.querySelector('.camera-wrap').scrollIntoView({behavior:'smooth'});}
   window.irScanner=irScanner;
   if(window.opener&&!window.opener.closed&&bridgeId){handshake();}else{el('bridgeError').style.display='block';el('startCameraBtn').disabled=true;setCamStatus('Abra pelo Apps Script','err');}
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&bridgeReady)atualizarResumo();});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&bridgeReady)atualizarResumo(true);});
 })();
 </script>
 </body>
