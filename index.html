@@ -376,7 +376,7 @@
   // Atualiza o progresso no mobile mesmo quando o responsável confirma o email em outro aparelho.
   var resumoTimer=setInterval(function(){
     if(document.visibilityState==='visible'&&bridgeReady&&!confirmInProgress&&!currentAsset)atualizarResumo(true);
-  },10000);
+  },20000);
   function mostrarResumo(){toast('Conferidos: '+el('confirmedValue').textContent+' • Pendentes: '+el('pendingValue').textContent+' • '+el('progressPct').textContent);}
   window.mostrarResumo=mostrarResumo;
   function irScanner(){document.querySelector('.camera-wrap').scrollIntoView({behavior:'smooth'});}
