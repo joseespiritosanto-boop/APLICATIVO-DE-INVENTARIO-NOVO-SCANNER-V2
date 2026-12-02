@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#111827">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
@@ -15,7 +18,7 @@
     *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}body{padding:env(safe-area-inset-top) 0 calc(18px + env(safe-area-inset-bottom));}
     button,input,select,textarea{font:inherit}button{cursor:pointer} .app{max-width:760px;margin:0 auto;min-height:100vh;padding:12px 13px 24px}
     .top{display:flex;align-items:center;gap:11px;padding:9px 3px 15px}.brand{width:52px;height:48px;background:linear-gradient(145deg,#fff,#f0f2f5);border-radius:13px;display:flex;align-items:center;justify-content:center;gap:0;box-shadow:0 5px 14px #0005}.brand b{font-size:20px;font-style:italic;letter-spacing:-2px;color:#172033}.brand svg{width:19px;height:19px}.brandtxt{flex:1;min-width:0}.brandtxt strong{display:block;font-size:15px;font-weight:850}.brandtxt span{display:block;font-size:11px;color:var(--muted);margin-top:2px}.cycle{font-size:10px;font-weight:800;padding:6px 9px;border-radius:999px;background:#123d31;color:#86efac;white-space:nowrap}
-    .panel{background:var(--panel);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 12px #0002}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}.panel-head strong{font-size:14px}.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:999px;background:#334155;color:var(--muted)}.status.ok{background:#064e3b;color:#a7f3d0}.status.err{background:#7f1d1d;color:#fecaca}.camera-wrap{position:relative;overflow:hidden;border-radius:13px;background:#080f1d;min-height:220px;display:flex;align-items:center;justify-content:center}.reader{width:100%;min-height:220px}.reader video{width:100%!important;max-height:42vh!important;object-fit:cover!important;border-radius:13px}.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:20px;color:var(--muted);background:#0b1220}.camera-placeholder strong{color:#fff;font-size:16px}.camera-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.btn{border:0;border-radius:11px;padding:12px 10px;font-weight:800;font-size:12px;min-height:44px}.btn-primary{background:var(--spx);color:white;box-shadow:0 3px 9px #ee4d2d44}.btn-dark{background:#334155;color:white}.btn-light{background:#fff;color:#172033;border:1px solid #dbe1e8}.btn-disabled{opacity:.45;pointer-events:none}
+    .panel{background:var(--panel);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 12px #0002}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}.panel-head strong{font-size:14px}.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:999px;background:#334155;color:var(--muted)}.status.ok{background:#064e3b;color:#a7f3d0}.status.err{background:#7f1d1d;color:#fecaca}.camera-wrap{position:relative;overflow:hidden;border-radius:13px;background:#080f1d;min-height:220px;display:flex;align-items:center;justify-content:center}.reader{width:100%;min-height:220px}.reader video{width:100%!important;max-height:48vh!important;object-fit:contain!important;border-radius:13px}.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:20px;color:var(--muted);background:#0b1220}.camera-placeholder strong{color:#fff;font-size:16px}.camera-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.btn{border:0;border-radius:11px;padding:12px 10px;font-weight:800;font-size:12px;min-height:44px}.btn-primary{background:var(--spx);color:white;box-shadow:0 3px 9px #ee4d2d44}.btn-dark{background:#334155;color:white}.btn-light{background:#fff;color:#172033;border:1px solid #dbe1e8}.btn-disabled{opacity:.45;pointer-events:none}
     .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.info{background:#334155;border-radius:11px;padding:10px}.info small{display:block;color:#d5dce6;font-size:10px;margin-bottom:4px}.info b{font-size:15px}.progress{height:8px;background:#334155;border-radius:99px;overflow:hidden;margin-top:9px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ee4d2d,#ff8b35);border-radius:99px;transition:width .25s}.manual{display:flex;gap:8px;margin-top:10px}.manual input{min-width:0;flex:1}.field{margin-bottom:11px}.field label{display:block;color:#cbd5e1;font-size:11px;font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea,.manual input{width:100%;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:10px;padding:12px;font-size:13px;outline:none;min-height:44px}.field input:focus,.field select:focus,.manual input:focus{border-color:#fb765c;box-shadow:0 0 0 3px #ee4d2d22}.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.recent{background:#334155;border-radius:12px;padding:12px;margin-top:10px}.recent small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}.bottom button{background:transparent;border:0;color:#bac4d3;padding:9px 2px;font-size:10px;font-weight:700}.bottom button.active{color:#ff8065}
     .modal{position:fixed;inset:0;background:#020617c9;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:10px}.modal.open{display:flex}.modal-card{width:min(620px,100%);background:#fff;color:#172033;border-radius:20px 20px 14px 14px;padding:17px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px #0008}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.modal-top h2{margin:0;font-size:17px}.xbtn{border:0;background:#f1f5f9;color:#334155;border-radius:9px;width:34px;height:34px;font-size:20px}.equipment{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:13px}.equipment strong{font-size:14px}.equipment small{display:block;color:#64748b;margin-top:4px;font-size:11px}.light-field{margin-bottom:11px}.light-field label{display:block;font-size:11px;font-weight:800;color:#475569;margin-bottom:5px}.light-field input,.light-field select,.light-field textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;background:#fff;color:#172033;min-height:43px;font-size:13px}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.modal-actions .btn{min-height:46px}.warnbox{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:10px;border-radius:10px;font-size:11px;margin:8px 0}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:#f8fafc;color:#172033;padding:11px 15px;border-radius:12px;box-shadow:0 8px 28px #0006;font-size:12px;font-weight:700;max-width:90vw;display:none;text-align:center}.bridge-error{background:#7f1d1d;color:#fee2e2;padding:12px;border-radius:12px;font-size:12px;display:none;margin-bottom:12px}.spinner{width:18px;height:18px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}
     @media(min-width:640px){.app{padding-top:20px}.modal{align-items:center}.modal-card{border-radius:20px}.camera-wrap{min-height:300px}}
@@ -35,7 +38,7 @@
     <div class="panel-head"><strong>Scanner de equipamentos</strong><span class="status" id="cameraStatus">Câmera desligada</span></div>
     <div class="camera-wrap">
       <div id="reader" class="reader"></div>
-      <div class="camera-placeholder" id="cameraPlaceholder"><div style="font-size:30px">▣</div><strong>Aponte para o código</strong><span style="font-size:11px">QR Code e código de barras • Leitura contínua</span><button class="btn btn-primary" id="startCameraBtn" onclick="iniciarCamera()">Ativar câmera traseira</button></div>
+      <div class="camera-placeholder" id="cameraPlaceholder"><div style="font-size:30px">▣</div><strong>Aponte para o código</strong><span style="font-size:11px">QR Code e código de barras • Enquadre a etiqueta inteira</span><button class="btn btn-primary" id="startCameraBtn" onclick="iniciarCamera()">Ativar câmera traseira</button></div>
     </div>
     <div class="camera-controls">
       <button class="btn btn-dark" id="torchBtn" onclick="alternarLanterna()" disabled>☼ Lanterna</button>
@@ -267,11 +270,30 @@
       el('startCameraBtn').innerHTML='<span class="spinner"></span> Preparando scanner';
       await carregarBibliotecaScanner();
       el('startCameraBtn').innerHTML='<span class="spinner"></span> Abrindo câmera';
-      if(!camera)camera=new Html5Qrcode('reader',{formatsToSupport:supportedFormats(),verbose:false});
-      await camera.start({facingMode:'environment'},{fps:15,qrbox:function(w,h){var width=Math.min(Math.floor(w*.84),360);return {width:width,height:Math.min(Math.floor(width*.62),230)};},aspectRatio:1.4},onDecoded,function(){});
-      cameraRunning=true;el('cameraPlaceholder').style.display='none';setCamStatus('Câmera ligada','ok');el('startCameraBtn').textContent='Câmera ativa';
+      if(!camera){
+        // Para inventário, priorizamos o decodificador ZXing da biblioteca.
+        // Alguns aparelhos Android expõem BarcodeDetector nativo, mas a cobertura
+        // de formatos varia entre fabricantes e versões do navegador.
+        var formats=supportedFormats();
+        var scannerOptions={verbose:false,useBarCodeDetectorIfSupported:false};
+        if(formats.length)scannerOptions.formatsToSupport=formats;
+        camera=new Html5Qrcode('reader',scannerOptions);
+      }
+      // Não limitar a leitura a uma caixa central: códigos de barras lineares
+      // costumam ser largos e podem ficar parcialmente fora de um QR box estreito.
+      // Sem qrbox/aspectRatio, a biblioteca analisa todo o quadro da câmera.
+      await camera.start(
+        {facingMode:'environment'},
+        {fps:10},
+        onDecoded,
+        function(){ /* ausência de código em um frame é normal; continuar lendo */ }
+      );
+      cameraRunning=true;
+      el('cameraPlaceholder').style.display='none';
+      setCamStatus('Lendo QR e códigos de barras','ok');
+      el('startCameraBtn').textContent='Câmera ativa';
       setTimeout(setupTrackFeatures,450);
-    }catch(err){cameraRunning=false;setCamStatus('Falha na câmera','err');el('cameraPlaceholder').style.display='flex';el('startCameraBtn').textContent='Tentar novamente';toast('Não foi possível abrir a câmera. Verifique a permissão do navegador.');}
+    }catch(err){cameraRunning=false;setCamStatus('Falha na câmera','err');el('cameraPlaceholder').style.display='flex';el('startCameraBtn').textContent='Tentar novamente';var detalhe=err&&err.message?err.message:String(err||'Erro desconhecido');toast('Falha ao iniciar scanner: '+detalhe);}
   }
   window.iniciarCamera=iniciarCamera;
   async function alternarLanterna(){
@@ -280,11 +302,11 @@
   }
   window.alternarLanterna=alternarLanterna;
   function normalizarCodigo(raw){return String(raw||'').replace(/[\u200B-\u200D\uFEFF\x00-\x1F\x7F]/g,'').trim().toUpperCase();}
-  async function onDecoded(text){
+  async function onDecoded(text,decodedResult){
     if(cameraBusy)return;
     if(!cycleActive){toast('Não existe inventário ativo.');return;}
     var code=normalizarCodigo(text);if(!code)return;
-    setBusy(true);playFeedback();el('lastName').textContent='Código identificado: '+code;el('lastDetails').textContent='Consultando cadastro no Apps Script...';el('lastStatus').textContent='Consultando';
+    setBusy(true);playFeedback();el('lastName').textContent='Código identificado: '+code;el('lastDetails').textContent='Código reconhecido pela câmera. Consultando cadastro no Apps Script...';el('lastStatus').textContent='Consultando';
     try{
       var res=await request('CONSULTAR',{codigo:code});
       if(res&&res.ok&&res.encontrado){openConfirm(res);}
